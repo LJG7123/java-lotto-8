@@ -9,6 +9,10 @@ public class LottoNumberGenerator {
     private static final int LOTTO_SIZE = 6;
 
     public static List<Integer> generate() {
-        return Randoms.pickUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, LOTTO_SIZE);
+        return Randoms
+                .pickUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, LOTTO_SIZE)
+                .stream()
+                .sorted()
+                .toList();
     }
 }
