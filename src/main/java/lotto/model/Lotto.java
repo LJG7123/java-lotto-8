@@ -1,6 +1,10 @@
 package lotto.model;
 
+import static lotto.constant.LottoConstants.LOTTO_NUMBERS_SIZE;
+
 import java.util.List;
+import lotto.exception.LottoDistinctNumbersException;
+import lotto.exception.LottoNumbersSizeException;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -11,8 +15,24 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        validateNumbersSize(numbers);
+        validateNumbersDistinct(numbers);
+    }
+
+    private void validateNumbersSize(List<Integer> numbers) {
+        if (numbers.size() != LOTTO_NUMBERS_SIZE) {
+            throw new LottoNumbersSizeException();
+        }
+    }
+
+    private void validateNumbersDistinct(List<Integer> numbers) {
+        List<Integer> distinctNumbers = numbers
+                .stream()
+                .distinct()
+                .toList();
+
+        if (distinctNumbers.size() != LOTTO_NUMBERS_SIZE) {
+            throw new LottoDistinctNumbersException();
         }
     }
 
