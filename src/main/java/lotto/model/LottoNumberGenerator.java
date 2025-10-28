@@ -1,16 +1,17 @@
 package lotto.model;
 
+import static lotto.constant.LottoConstants.LOTTO_NUMBERS_SIZE;
+
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.List;
 
 public class LottoNumberGenerator {
     private static final int MIN_NUMBER = 1;
     private static final int MAX_NUMBER = 45;
-    private static final int LOTTO_SIZE = 6;
 
     public static List<Integer> generate() {
         return Randoms
-                .pickUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, LOTTO_SIZE)
+                .pickUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, LOTTO_NUMBERS_SIZE)
                 .stream()
                 .sorted()
                 .toList();
