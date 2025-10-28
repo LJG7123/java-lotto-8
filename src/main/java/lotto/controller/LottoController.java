@@ -29,7 +29,7 @@ public class LottoController {
                 String input = inputView.getPurchasePrice();
                 return PurchasePriceParser.parse(input);
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                outputView.printErrorMessage(e);
             }
         }
     }
