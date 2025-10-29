@@ -1,38 +1,14 @@
 package lotto.model;
 
-import static lotto.constant.LottoConstants.LOTTO_NUMBERS_SIZE;
-
 import java.util.List;
-import lotto.exception.DuplicateLottoNumbersException;
-import lotto.exception.LottoNumbersSizeException;
+import lotto.model.validator.LottoNumberValidator;
 
 public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
-        validate(numbers);
+        LottoNumberValidator.validateNumbers(numbers);
         this.numbers = numbers;
-    }
-
-    private void validate(List<Integer> numbers) {
-        validateNumbersSize(numbers);
-        validateNumbersDistinct(numbers);
-    }
-
-    private void validateNumbersSize(List<Integer> numbers) {
-        if (numbers.size() != LOTTO_NUMBERS_SIZE) {
-            throw new LottoNumbersSizeException();
-        }
-    }
-
-    private void validateNumbersDistinct(List<Integer> numbers) {
-        List<Integer> distinctNumbers = numbers.stream()
-                .distinct()
-                .toList();
-
-        if (distinctNumbers.size() != LOTTO_NUMBERS_SIZE) {
-            throw new DuplicateLottoNumbersException();
-        }
     }
 
     // TODO: 추가 기능 구현
