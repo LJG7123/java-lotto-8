@@ -1,30 +1,29 @@
 package lotto.controller;
 
-import static lotto.constant.LottoConstants.PRICE_UNIT;
-
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 import lotto.model.Lotto;
-import lotto.model.LottoNumberGenerator;
 import lotto.model.parser.NumberParser;
 import lotto.model.parser.PurchasePriceParser;
 import lotto.model.validator.LottoNumberValidator;
+import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
 public class LottoController {
     private final InputView inputView;
     private final OutputView outputView;
+    private final LottoService lottoService;
 
-    public LottoController(InputView inputView, OutputView outputView) {
+    public LottoController(InputView inputView, OutputView outputView, LottoService lottoService) {
         this.inputView = inputView;
         this.outputView = outputView;
+        this.lottoService = lottoService;
     }
 
     public void run() {
         int purchasePrice = getPurchasePrice();
-        List<Lotto> lottos = generateLottos(purchasePrice);
+        List<Lotto> lottos = lottoService.generateLottos(purchasePrice);
         outputView.printLottoNumbers(lottos);
 
         List<Integer> winningNumbers = getWinningNumbers();
@@ -67,17 +66,5 @@ public class LottoController {
                 outputView.printErrorMessage(e);
             }
         }
-    }
-
-    private List<Lotto> generateLottos(int price) {
-        int lottoCount = price / PRICE_UNIT;
-        List<Lotto> lottos = new ArrayList<>();
-
-        for (int i = 0; i < lottoCount; i++) {
-            Lotto lotto = new Lotto(LottoNumberGenerator.generate());
-            lottos.add(lotto);
-        }
-
-        return lottos;
     }
 }
