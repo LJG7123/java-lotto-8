@@ -26,8 +26,7 @@ public class Lotto {
     }
 
     private void validateNumbersDistinct(List<Integer> numbers) {
-        List<Integer> distinctNumbers = numbers
-                .stream()
+        List<Integer> distinctNumbers = numbers.stream()
                 .distinct()
                 .toList();
 
