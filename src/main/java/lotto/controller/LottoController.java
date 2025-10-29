@@ -1,10 +1,15 @@
 package lotto.controller;
 
+import static lotto.constant.LottoConstants.PRICE_UNIT;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 import lotto.model.Lotto;
 import lotto.model.LottoNumberGenerator;
+import lotto.model.parser.NumberParser;
 import lotto.model.parser.PurchasePriceParser;
+import lotto.model.validator.LottoNumberValidator;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -21,13 +26,31 @@ public class LottoController {
         int purchasePrice = getPurchasePrice();
         List<Lotto> lottos = generateLottos(purchasePrice);
         outputView.printLottoNumbers(lottos);
+        List<Integer> winningNumbers = getWinningNumbers();
     }
 
     private int getPurchasePrice() {
+        return repeatUntilSuccess(() -> {
+            String input = inputView.getPurchasePrice();
+
+            return PurchasePriceParser.parse(input);
+        });
+    }
+
+    private List<Integer> getWinningNumbers() {
+        return repeatUntilSuccess(() -> {
+            String input = inputView.getWinningNumbers();
+            List<Integer> numbers = NumberParser.parseNumbers(input);
+            LottoNumberValidator.validateNumbers(numbers);
+
+            return numbers;
+        });
+    }
+
+    private <T> T repeatUntilSuccess(Supplier<T> supplier) {
         while (true) {
             try {
-                String input = inputView.getPurchasePrice();
-                return PurchasePriceParser.parse(input);
+                return supplier.get();
             } catch (IllegalArgumentException e) {
                 outputView.printErrorMessage(e);
             }
@@ -35,7 +58,7 @@ public class LottoController {
     }
 
     private List<Lotto> generateLottos(int price) {
-        int lottoCount = price / PurchasePriceParser.PRICE_UNIT;
+        int lottoCount = price / PRICE_UNIT;
         List<Lotto> lottos = new ArrayList<>();
 
         for (int i = 0; i < lottoCount; i++) {
