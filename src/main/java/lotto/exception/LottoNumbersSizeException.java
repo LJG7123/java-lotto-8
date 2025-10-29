@@ -1,6 +1,6 @@
 package lotto.exception;
 
-public class LottoNumbersSizeException extends RuntimeException {
+public class LottoNumbersSizeException extends BaseException {
     private static final String MESSAGE = "로또 번호는 6개여야 합니다.";
 
     public LottoNumbersSizeException() {
