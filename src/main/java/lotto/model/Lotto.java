@@ -3,7 +3,7 @@ package lotto.model;
 import static lotto.constant.LottoConstants.LOTTO_NUMBERS_SIZE;
 
 import java.util.List;
-import lotto.exception.LottoDistinctNumbersException;
+import lotto.exception.DuplicateLottoNumbersException;
 import lotto.exception.LottoNumbersSizeException;
 
 public class Lotto {
@@ -31,7 +31,7 @@ public class Lotto {
                 .toList();
 
         if (distinctNumbers.size() != LOTTO_NUMBERS_SIZE) {
-            throw new LottoDistinctNumbersException();
+            throw new DuplicateLottoNumbersException();
         }
     }
 
