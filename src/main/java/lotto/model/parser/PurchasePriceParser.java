@@ -1,12 +1,12 @@
 package lotto.model.parser;
 
+import static lotto.constant.LottoConstants.PRICE_UNIT;
+
 import lotto.exception.NotNumberException;
 import lotto.exception.PriceBelowThresholdException;
 import lotto.exception.PriceNotUnitException;
 
 public class PurchasePriceParser {
-    public static final int PRICE_UNIT = 1_000;
-
     public static int parse(String input) {
         int price = parseInteger(input);
         validate(price);
@@ -22,7 +22,7 @@ public class PurchasePriceParser {
     }
 
     private static void validate(int price) {
-        if (price < 1000) {
+        if (price < PRICE_UNIT) {
             throw new PriceBelowThresholdException();
         }
         if (price % PRICE_UNIT != 0) {
