@@ -26,7 +26,9 @@ public class LottoController {
         int purchasePrice = getPurchasePrice();
         List<Lotto> lottos = generateLottos(purchasePrice);
         outputView.printLottoNumbers(lottos);
+
         List<Integer> winningNumbers = getWinningNumbers();
+        int bonusNumber = getBonusNumber(winningNumbers);
     }
 
     private int getPurchasePrice() {
@@ -44,6 +46,16 @@ public class LottoController {
             LottoNumberValidator.validateNumbers(numbers);
 
             return numbers;
+        });
+    }
+
+    private int getBonusNumber(List<Integer> winningNumbers) {
+        return repeatUntilSuccess(() -> {
+            String input = inputView.getBonusNumber();
+            int number = NumberParser.parseNumber(input);
+            LottoNumberValidator.validateBonusNumber(number, winningNumbers);
+
+            return number;
         });
     }
 
