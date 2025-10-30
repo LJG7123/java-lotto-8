@@ -3,9 +3,12 @@ package lotto.service;
 import static lotto.constant.LottoConstants.PRICE_UNIT;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import lotto.model.Lotto;
 import lotto.model.LottoNumberGenerator;
+import lotto.model.LottoPrize;
 
 public class LottoService {
     public List<Lotto> generateLottos(int price) {
@@ -18,5 +21,23 @@ public class LottoService {
         }
 
         return lottos;
+    }
+
+    public Map<LottoPrize, Integer> getLottoResult(List<Lotto> lottos, List<Integer> winningNumbers, int bonusNumber) {
+        Map<LottoPrize, Integer> result = new EnumMap<>(LottoPrize.class);
+        for (LottoPrize prize : LottoPrize.values()) {
+            result.put(prize, 0);
+        }
+
+        for (Lotto lotto : lottos) {
+            int matchCount = lotto.countMatchingNumbers(winningNumbers);
+            boolean matchBonus = lotto.containsNumber(bonusNumber);
+            LottoPrize prize = LottoPrize.valueOf(matchCount, matchBonus);
+
+            int previousCount = result.getOrDefault(prize, 0);
+            result.put(prize, previousCount + 1);
+        }
+
+        return result;
     }
 }
