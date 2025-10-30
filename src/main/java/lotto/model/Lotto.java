@@ -1,6 +1,5 @@
 package lotto.model;
 
-import java.util.Collections;
 import java.util.List;
 import lotto.model.validator.LottoNumberValidator;
 
@@ -9,11 +8,21 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         LottoNumberValidator.validateNumbers(numbers);
-        this.numbers = numbers;
-        Collections.sort(this.numbers);
+        this.numbers = numbers.stream()
+                .sorted()
+                .toList();
     }
 
-    // TODO: 추가 기능 구현
+    public int countMatchingNumbers(List<Integer> winningNumbers) {
+        return (int) numbers.stream()
+                .filter(winningNumbers::contains)
+                .count();
+    }
+
+    public boolean containsNumber(int number) {
+        return numbers.contains(number);
+    }
+
     @Override
     public String toString() {
         return numbers.toString();
