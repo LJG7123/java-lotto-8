@@ -1,8 +1,10 @@
 package lotto.controller;
 
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 import lotto.model.Lotto;
+import lotto.model.LottoPrize;
 import lotto.model.parser.NumberParser;
 import lotto.model.parser.PurchasePriceParser;
 import lotto.model.validator.LottoNumberValidator;
@@ -24,10 +26,23 @@ public class LottoController {
     public void run() {
         int purchasePrice = getPurchasePrice();
         List<Lotto> lottos = lottoService.generateLottos(purchasePrice);
-        outputView.printLottoNumbers(lottos);
+        List<String> lottoNumbersAsString = lottos.stream()
+                .map(Lotto::toString)
+                .toList();
+        outputView.printLottoNumbers(lottoNumbersAsString);
 
         List<Integer> winningNumbers = getWinningNumbers();
         int bonusNumber = getBonusNumber(winningNumbers);
+
+        Map<LottoPrize, Integer> lottoResult = lottoService.getLottoResult(lottos, winningNumbers, bonusNumber);
+        outputView.printResultHeader();
+        lottoResult.forEach((prize, count) -> {
+            if (prize == LottoPrize.NONE) {
+                return;
+            }
+            boolean matchBonusNumber = prize == LottoPrize.SECOND;
+            outputView.printLottoResult(prize.getMatchCount(), prize.getPrizeMoney(), count, matchBonusNumber);
+        });
     }
 
     private int getPurchasePrice() {

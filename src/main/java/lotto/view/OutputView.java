@@ -1,15 +1,33 @@
 package lotto.view;
 
 import java.util.List;
-import lotto.model.Lotto;
 
 public class OutputView {
     private static final String LOTTOS_COUNT_MESSAGE = "개를 구매했습니다.";
+    private static final String BONUS_BALL_MATCH_MESSAGE = ", 보너스 볼 일치";
+    private static final String LOTTO_RESULT_HEADER = "당첨 통계";
+    private static final String DIVIDER = "---";
 
-    public void printLottoNumbers(List<Lotto> lottos) {
+    public void printLottoNumbers(List<String> lottos) {
         System.out.println();
         System.out.println(lottos.size() + LOTTOS_COUNT_MESSAGE);
-        lottos.forEach(lotto -> System.out.println(lotto.toString()));
+        lottos.forEach(System.out::println);
+    }
+
+    public void printResultHeader() {
+        System.out.println();
+        System.out.println(LOTTO_RESULT_HEADER);
+        System.out.println(DIVIDER);
+    }
+
+    public void printLottoResult(int matchCount, int prizeMoney, int lottoCount, boolean matchBonusNumber) {
+        StringBuilder stringBuilder = new StringBuilder();
+        if (matchBonusNumber) {
+            stringBuilder.append(BONUS_BALL_MATCH_MESSAGE);
+        }
+
+        String result = String.format("%d개 일치%s (%,d원) - %d개", matchCount, stringBuilder, prizeMoney, lottoCount);
+        System.out.println(result);
     }
 
     public void printErrorMessage(IllegalArgumentException e) {
