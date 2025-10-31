@@ -26,23 +26,13 @@ public class LottoController {
     public void run() {
         int purchasePrice = getPurchasePrice();
         List<Lotto> lottos = lottoService.generateLottos(purchasePrice);
-        List<String> lottoNumbersAsString = lottos.stream()
-                .map(Lotto::toString)
-                .toList();
-        outputView.printLottoNumbers(lottoNumbersAsString);
+        printLottoNumbers(lottos);
 
         List<Integer> winningNumbers = getWinningNumbers();
         int bonusNumber = getBonusNumber(winningNumbers);
 
         Map<LottoPrize, Integer> lottoResult = lottoService.getLottoResult(lottos, winningNumbers, bonusNumber);
-        outputView.printResultHeader();
-        lottoResult.forEach((prize, count) -> {
-            if (prize == LottoPrize.NONE) {
-                return;
-            }
-            boolean matchBonusNumber = prize == LottoPrize.SECOND;
-            outputView.printLottoResult(prize.getMatchCount(), prize.getPrizeMoney(), count, matchBonusNumber);
-        });
+        printLottoResult(lottoResult);
     }
 
     private int getPurchasePrice() {
@@ -70,6 +60,24 @@ public class LottoController {
             LottoNumberValidator.validateBonusNumber(number, winningNumbers);
 
             return number;
+        });
+    }
+
+    private void printLottoNumbers(List<Lotto> lottos) {
+        List<String> lottoNumbersAsString = lottos.stream()
+                .map(Lotto::toString)
+                .toList();
+        outputView.printLottoNumbers(lottoNumbersAsString);
+    }
+
+    private void printLottoResult(Map<LottoPrize, Integer> lottoResult) {
+        outputView.printResultHeader();
+        lottoResult.forEach((prize, count) -> {
+            if (prize == LottoPrize.NONE) {
+                return;
+            }
+            boolean matchBonusNumber = prize == LottoPrize.SECOND;
+            outputView.printLottoResult(prize.getMatchCount(), prize.getPrizeMoney(), count, matchBonusNumber);
         });
     }
 
