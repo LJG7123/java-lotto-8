@@ -62,4 +62,19 @@ public class LottoServiceTest {
         assertThat(result.get(LottoPrize.FIFTH)).isEqualTo(2);
         assertThat(result.get(LottoPrize.NONE)).isEqualTo(2);
     }
+
+    @Test
+    void 수익률을_계산한다() {
+        Map<LottoPrize, Integer> lottoResult = Map.of(
+                LottoPrize.FIRST, 0,
+                LottoPrize.SECOND, 0,
+                LottoPrize.THIRD, 0,
+                LottoPrize.FOURTH, 1,
+                LottoPrize.FIFTH, 0,
+                LottoPrize.NONE, 0
+        );
+        int purchasePrice = 5000;
+
+        assertThat(lottoService.computeReturnRate(lottoResult, purchasePrice)).isEqualTo(1000.0);
+    }
 }
