@@ -40,4 +40,15 @@ public class LottoService {
 
         return result;
     }
+
+    public double computeReturnRate(Map<LottoPrize, Integer> lottoResult, int purchasePrice) {
+        long total = 0L;
+        for (LottoPrize lottoPrize : LottoPrize.values()) {
+            int count = lottoResult.getOrDefault(lottoPrize, 0);
+            total += (long) lottoPrize.getPrizeMoney() * count;
+        }
+
+        double returnRate = (double) total / purchasePrice * 100.0;
+        return (double) Math.round(returnRate * 10) / 10.0;
+    }
 }
