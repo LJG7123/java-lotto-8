@@ -11,6 +11,9 @@ import lotto.model.LottoNumberGenerator;
 import lotto.model.LottoPrize;
 
 public class LottoService {
+    private static final double PERCENTAGE_MULTIPLIER = 100.0;
+    private static final double ROUNDING_FACTOR = 10.0;
+
     public List<Lotto> generateLottos(int price) {
         int lottoCount = price / PRICE_UNIT;
         List<Lotto> lottos = new ArrayList<>();
@@ -48,7 +51,7 @@ public class LottoService {
             total += (long) lottoPrize.getPrizeMoney() * count;
         }
 
-        double returnRate = (double) total / purchasePrice * 100.0;
-        return (double) Math.round(returnRate * 10) / 10.0;
+        double returnRate = (double) total / purchasePrice * PERCENTAGE_MULTIPLIER;
+        return (double) Math.round(returnRate * ROUNDING_FACTOR) / ROUNDING_FACTOR;
     }
 }
