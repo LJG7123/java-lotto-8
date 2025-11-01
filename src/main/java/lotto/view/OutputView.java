@@ -6,6 +6,8 @@ public class OutputView {
     private static final String LOTTOS_COUNT_MESSAGE = "개를 구매했습니다.";
     private static final String BONUS_BALL_MATCH_MESSAGE = ", 보너스 볼 일치";
     private static final String LOTTO_RESULT_HEADER = "당첨 통계";
+    private static final String RETURN_RATE_PREFIX = "총 수익률은 ";
+    private static final String RETURN_RATE_SUFFIX = "%%입니다.";
     private static final String DIVIDER = "---";
 
     public void printLottoNumbers(List<String> lottos) {
@@ -28,6 +30,10 @@ public class OutputView {
 
         String result = String.format("%d개 일치%s (%,d원) - %d개", matchCount, stringBuilder, prizeMoney, lottoCount);
         System.out.println(result);
+    }
+
+    public void printReturnRate(double returnRate) {
+        System.out.printf(RETURN_RATE_PREFIX + "%.1f" + RETURN_RATE_SUFFIX, returnRate);
     }
 
     public void printErrorMessage(IllegalArgumentException e) {

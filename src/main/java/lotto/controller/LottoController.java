@@ -33,6 +33,8 @@ public class LottoController {
 
         Map<LottoPrize, Integer> lottoResult = lottoService.getLottoResult(lottos, winningNumbers, bonusNumber);
         printLottoResult(lottoResult);
+        double returnRate = lottoService.computeReturnRate(lottoResult, purchasePrice);
+        outputView.printReturnRate(returnRate);
     }
 
     private int getPurchasePrice() {
