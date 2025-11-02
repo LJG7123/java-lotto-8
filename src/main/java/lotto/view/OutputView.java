@@ -1,6 +1,8 @@
 package lotto.view;
 
 import java.util.List;
+import lotto.model.Lotto;
+import lotto.model.LottoPrize;
 
 public class OutputView {
     private static final String LOTTOS_COUNT_MESSAGE = "개를 구매했습니다.";
@@ -10,10 +12,12 @@ public class OutputView {
     private static final String RETURN_RATE_SUFFIX = "%%입니다.";
     private static final String DIVIDER = "---";
 
-    public void printLottoNumbers(List<String> lottos) {
+    public void printLottoNumbers(List<Lotto> lottos) {
         System.out.println();
         System.out.println(lottos.size() + LOTTOS_COUNT_MESSAGE);
-        lottos.forEach(System.out::println);
+        lottos.stream()
+                .map(Lotto::toString)
+                .forEach(System.out::println);
     }
 
     public void printResultHeader() {
@@ -22,13 +26,14 @@ public class OutputView {
         System.out.println(DIVIDER);
     }
 
-    public void printLottoResult(int matchCount, int prizeMoney, int lottoCount, boolean matchBonusNumber) {
+    public void printLottoResult(LottoPrize prize, int count) {
         StringBuilder stringBuilder = new StringBuilder();
-        if (matchBonusNumber) {
+        if (prize == LottoPrize.SECOND) {
             stringBuilder.append(BONUS_BALL_MATCH_MESSAGE);
         }
 
-        String result = String.format("%d개 일치%s (%,d원) - %d개", matchCount, stringBuilder, prizeMoney, lottoCount);
+        String result = String.format("%d개 일치%s (%,d원) - %d개", prize.getMatchCount(), stringBuilder,
+                prize.getPrizeMoney(), count);
         System.out.println(result);
     }
 
